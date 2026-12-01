@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Juliana Sellers AI Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,500;7..72,600;7..72,700&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a candidate's file for a busy, skeptical hiring attorney; calm, exact, no hype
+   IDEA a bound case file with tabbed exhibits; each project is an exhibit with its own record of testing
+   PICTURE the three real tools, fanned like exhibits on a claret folder in the first screen
+   COLOUR white ground, ink, claret folder band #7a1a2b, warm grey rules; claret marks results
+   TYPE Literata (legal book face) for headings + Instrument Sans for text
+   LAYOUT laptop: name and thesis left, fanned exhibits right on the claret band; phone: title, exhibits, links */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121214);--ink:light-dark(#17181c,#ecebe8);--mut:light-dark(#5a5c63,#a8a7a3);--line:light-dark(#e4e1dc,#2c2b2e);--soft:light-dark(#f6f4f1,#1b1a1d);--cl:light-dark(#7a1a2b,#5c1220);--cl2:light-dark(#7a1a2b,#e88b9a);--on:#fff6f4;--ok:light-dark(#1f6b45,#7fd1a3)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 "Instrument Sans",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Literata,Georgia,"Times New Roman",serif;font-weight:600;line-height:1.08;letter-spacing:-.02em;margin:0;text-wrap:balance}
+h2{font-size:clamp(28px,3.6vw,40px)}
+h3{font-size:19px;letter-spacing:-.01em;margin-top:26px}
+p{margin:10px 0 0}
+a{color:var(--cl2);text-underline-offset:3px}
+a:focus-visible,button:focus-visible{outline:3px solid var(--cl2);outline-offset:2px;border-radius:4px}
+img{max-width:100%;display:block}
+.wrap{max-width:1240px;margin:0 auto;padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.band{padding-block:clamp(40px,5vw,72px)}
+.top{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:6px 22px;padding-block:12px}
+.top b{font-family:Literata,Georgia,serif;font-weight:600;font-size:18px;margin-right:auto}
+.top nav{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:15px}
+.top nav a{color:var(--mut);text-decoration:none}
+.top nav a:hover{color:var(--ink)}
+.hero{background:var(--cl);color:var(--on)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);align-items:center;padding-block:clamp(40px,5vw,72px)}
+.who{font-size:15.5px;opacity:.88;margin:0}
+.hero h1{font-size:clamp(36px,4.6vw,52px);margin-top:14px}
+.hero p.lede{font-size:18px;max-width:34em;opacity:.95;margin-top:16px}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;font-weight:600;font-size:15px;text-decoration:none}
+.btn.solid{background:var(--on);color:#5c1220}
+.btn.line{border:1px solid rgba(255,246,244,.5);color:var(--on)}
+.fan{position:relative;aspect-ratio:1.25;min-height:300px}
+.ex{position:absolute;margin:0;background:#fff;border-radius:10px;box-shadow:0 2px 0 rgba(0,0,0,.18),0 18px 40px rgba(20,0,6,.35);overflow:hidden}
+.ex img{width:100%;height:100%;object-fit:cover;object-position:top}
+.ex span{position:absolute;left:12px;bottom:12px;background:#17181c;color:#fff;font-size:13px;font-weight:600;padding:4px 10px;border-radius:6px}
+.ex.a{left:0;top:4%;width:58%;height:70%;transform:rotate(-3deg)}
+.ex.b{left:30%;top:20%;width:56%;height:74%;transform:rotate(2deg)}
+.ex.c span{left:8px;bottom:8px;font-size:12px;padding:3px 7px}
+.ex.c{right:0;top:0;width:25%;height:84%;transform:rotate(4deg);border-radius:18px}
+@media (prefers-reduced-motion:no-preference){.ex{transition:transform .3s}.fan:hover .ex.a{transform:rotate(-5deg) translateX(-6px)}.fan:hover .ex.c{transform:rotate(6deg) translateX(6px)}}
+.tally{display:grid;grid-template-columns:repeat(auto-fit,minmax(13em,1fr));gap:0;border-bottom:1px solid var(--line)}
+.tally div{padding:22px 20px 22px 0;border-right:1px solid var(--line);padding-left:20px}
+.tally div:first-child{padding-left:0}
+.tally div:last-child{border-right:0}
+.tally b{display:block;font-family:Literata,Georgia,serif;font-size:clamp(30px,3.4vw,40px);font-weight:600;color:var(--cl2);line-height:1.1}
+.tally span{font-size:14.5px;color:var(--mut)}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);margin-top:26px}
+.panel{background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:22px 24px}
+.panel h3{margin-top:0}
+.panel ul{margin:12px 0 0;padding-left:20px}
+.panel li{margin-top:8px}
+.panel.no{background:var(--bg)}
+.profile{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:clamp(20px,3vw,40px);padding-bottom:clamp(32px,4vw,56px);margin-bottom:clamp(32px,4vw,56px);border-bottom:1px solid var(--line)}
+.profile h3{margin-top:0}
+.headshot{width:180px;height:240px;object-fit:cover;object-position:center top;border-radius:12px;margin-top:14px}
+.intro{max-width:44em;color:var(--mut);font-size:17.5px}
+.exhibit{border-top:1px solid var(--line)}
+.exhead{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 16px}
+.tab{display:inline-block;background:var(--cl);color:var(--on);font-size:14px;font-weight:600;padding:4px 12px;border-radius:6px 6px 0 0}
+.date{color:var(--mut);font-size:15px;white-space:nowrap}
+.exhibit h2{margin-top:10px}
+.exhibit .sum{font-size:18px;max-width:42em;margin-top:12px}
+.grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);margin-top:28px;align-items:start}
+.shot{margin:0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--soft)}
+.shot figcaption{font-size:14px;color:var(--mut);padding:10px 14px;border-top:1px solid var(--line);background:var(--bg)}
+.shot.phones{display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:18px;border-radius:12px}
+.shot.phones img{border-radius:16px;border:1px solid var(--line)}
+.shot.phones figcaption{grid-column:1/-1;margin:0 -18px -18px}
+.sticky{position:sticky;top:84px}
+.rules{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:12px}
+.rules li{border-left:3px solid var(--cl2);padding:2px 0 2px 14px}
+.rules q{font-family:Literata,Georgia,serif;font-style:italic;quotes:"\201C" "\201D"}
+.rules small{display:block;color:var(--mut);font-size:14.5px;margin-top:4px}
+.scroll{overflow-x:auto;margin-top:14px;border:1px solid var(--line);border-radius:10px}
+table{width:100%;border-collapse:collapse;font-size:14.5px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:var(--soft);font-weight:600}
+tr:last-child td{border-bottom:0}
+td.r{font-weight:600;color:var(--ok);white-space:nowrap}
+td.w{white-space:nowrap}
+.note{font-size:14.5px;color:var(--mut);margin-top:10px}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(10em,1fr));gap:10px;margin-top:16px}
+.facts div{background:var(--soft);border-radius:10px;padding:12px 14px}
+.facts b{display:block;font-family:Literata,Georgia,serif;font-size:26px;font-weight:600;color:var(--cl2);line-height:1.1}
+.facts span{font-size:14px;color:var(--mut)}
+.shows{margin-top:26px;background:var(--soft);border-radius:12px;padding:18px 22px;border:1px solid var(--line)}
+.shows h3{margin:0}
+.shows h3+p+.links,.shows .note+.links{margin-top:10px}
+.shows p+h3,.shows ul+h3{margin-top:18px}
+.links{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.links a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:999px;font-weight:600;font-size:15px;text-decoration:none;color:var(--ink)}
+.links a:hover{border-color:var(--cl2);color:var(--cl2)}
+.statement{margin-top:22px;max-width:62em}
+.statement p{margin:0;font-size:17px}
+.wide{max-width:62em}
+ol.wide{padding-left:22px}
+ol.wide li{margin-top:6px}
+.grid ul{padding-left:20px}
+.grid ul li{margin-top:10px}
+.shows ul{margin:10px 0 0;padding-left:20px}
+.shows ul li{margin-top:8px}
+.split .scroll{margin-top:14px}
+.close{background:var(--cl);color:var(--on)}
+.close .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:32px;align-items:end}
+.close h2{color:var(--on)}
+.close p{opacity:.92;max-width:38em}
+.close .mail{font-size:18px;font-weight:600;color:var(--on);overflow-wrap:anywhere}
+footer{font-size:14px;color:var(--mut);padding-block:26px 40px}
+@media (max-width:900px){.hero .wrap,.grid,.close .wrap{grid-template-columns:minmax(0,1fr)}.sticky{position:static}}
+@media (max-width:600px){.split,.profile{grid-template-columns:minmax(0,1fr)}.stack td:first-child{font-weight:600;font-size:15px}.stack td:first-child::before{display:none}.stack td:empty{display:none}.facts{grid-template-columns:repeat(3,minmax(0,1fr))}.facts div{padding:10px}.facts b{font-size:21px}.top nav{display:none}.fan{min-height:260px}.tally div{border-right:0;padding-left:0;border-bottom:1px solid var(--line)}.tally div:last-child{border-bottom:0}table{font-size:13.5px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{border:0;padding:3px 12px}.stack td::before{content:attr(data-l);display:block;font-size:13px;font-weight:600;color:var(--mut)}.stack tr:last-child{border-bottom:0}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <b>Juliana Sellers</b>
+    <nav aria-label="Sections">
+      <a href="#approach">How I use AI</a>
+      <a href="#briefing">Daily briefing</a>
+      <a href="#tracker">Job tracker</a>
+      <a href="#habits">Haute Habits</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <p class="who">Juliana Sellers · Howard University School of Law, Class of 2027</p>
+      <h1>Three AI tools I built, tested and checked against the source</h1>
+      <div class="cta">
+        <a class="btn solid" href="#briefing">See the work</a>
+        <a class="btn line" href="#contact">Contact me</a>
+      </div>
+    </div>
+    <div class="fan" aria-label="Screenshots of the three tools">
+      <figure class="ex a"><img src="tracker.jpg" alt="Texas Legal Job Tracker, showing its governance card"><span>Exhibit B</span></figure>
+      <figure class="ex b"><img src="briefing.jpg" alt="Daily Legal Briefing for September 30, 2026"><span>Exhibit A</span></figure>
+      <figure class="ex c"><img src="app-plan.jpg" alt="Haute Habits app showing today's meal plan"><span>Exhibit C</span></figure>
+    </div>
+  </div>
+</section>
+
+<section class="wrap">
+  <div class="tally">
+    <div><b>3</b><span>working tools, built with Claude this semester</span></div>
+    <div><b>6 of 6</b><span>job tracker test scenarios handled correctly</span></div>
+    <div><b>6 of 6</b><span>briefing links supported by their source when I checked them by hand</span></div>
+  </div>
+</section>
+
+<section class="band" id="approach">
+  <div class="wrap">
+    <div class="profile">
+      <div><h3>Profile</h3><img class="headshot" src="headshot.jpg" alt="Juliana Sellers"><p>Juliana Sellers<br>Howard University School of Law Class of 2027<br><a href="mailto:Juliana.sellers1@gmail.com">Juliana.sellers1@gmail.com</a></p></div>
+    </div>
+    <h2>How I use AI in legal work</h2>
+    <p class="intro">To me AI is a research assistant, not an authority. It helps me get started and work more efficiently. It does not decide what is true.</p>
+    <div class="panel statement">
+      <p>I believe that the use of AI in legal work is a great starting point for legal research, issue spotting and helping to guide my understanding. I use AI in legal work to ask general questions of where to look when I come across a new issue, to help summarize long forms of text when I may need confirmation of my understanding, and to help streamline my working progress by providing clear goals and action steps to reach them. I do not use AI to input client information, or aid in creating work products for a supervisor that I have not thoroughly verified.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band exhibit" id="briefing">
+  <div class="wrap">
+    <div class="exhead"><span class="tab">Exhibit A</span><span class="date">Entry 1 · October 5, 2026</span></div>
+    <h2>Daily Legal Briefing</h2>
+    <div class="grid">
+      <div>
+        <h3>Summary</h3>
+        <p>A portfolio for general counsel of wellness companies, it provides a space to keep them up to date on new developments in the field of IP, memberships, subscriptions, and privacy to help ensure that operations are in compliance with the appropriate laws. This tool captures federal laws with an extra emphasis on the laws in Texas.</p>
+        <h3>The problem</h3>
+        <p>To properly run a membership based wellness company, a lawyer in this field needs to understand IP to ensure that any and all marketing materials are protected and of use for the specific company. Privacy for the internal operations and the member data is imperative in this space to ensure that the internal structure of all members' personal data stays private. Memberships and subscriptions must be run in compliance with local and federal laws, therefore a tool that tracks these laws on a daily basis would be very helpful to help an attorney stay up to date and track any changes to the law.</p>
+        <h3>What I built</h3>
+        <p>I used the tool Claude developed by Anthropic to create a daily briefing that covers the topics above. Once every 24 hours (72 if it is run on a Monday) Claude runs a scheduled tool at approximately 6:00 am. The tool checks FTC, Federal Register, Texas Attorney General, Texas Legislature Online, Congress.gov, and the USPTO/TTAB first for information. The most important rules in this tool are as follows:</p>
+        <ul class="rules">
+          <li><q>Secondary reporting (news articles, blogs, law firm alerts) may be used to find a development. However, each item must link to the primary source, such as the agency release, court opinion, bill text, or rule. If you cannot find the primary source, place the item in Could Not Verify.</q><small>This provision ensures that there is some primary source that the tool is pulling from rather than just opinions about laws and developments.</small></li>
+          <li><q>Relevance rule. Include an item if it could require a yoga or wellness company to change a practice, contract, policy, disclosure, or marketing claim. In each item, state in one sentence what the general counsel might need to do.</q><small>This provision is helpful for general counsel to determine where they may need to start in their responsibilities based on the law or development that has been found.</small></li>
+          <li><q>Could Not Verify. End with a Could Not Verify section listing anything you found but could not confirm with a primary source or a reliable date, along with what was missing.</q><small>This provision is a catchall of sorts that can be used to guide any further research or begin tracking developments that the tool may not have deemed relevant, but a human may see the value in.</small></li>
+        </ul>
+      </div>
+      <div class="sticky">
+        <figure class="shot"><img src="briefing.jpg" alt="The Daily Legal Briefing for September 30, 2026, with an At a Glance table of section counts"><figcaption>The briefing for September 30, 2026.</figcaption></figure>
+      </div>
+    </div>
+
+    <h3>How I tested it</h3>
+    <p class="wide">After six daily runs, I opened every link. Six links were produced after these runs. Of those six, three could be verified as within the proper 24 hour cycle (72 if run on a Monday), and correctly cited in the brief. All six were supported by the links they produced. One link was repeated, despite the instruction to the tool to not repeat a source that was found in a previous brief unless there was a material change or update to the development.</p>
+    <p class="note">Verification chart: Yoga wellness wellbeing briefing</p>
+    <div class="scroll">
+      <table class="stack">
+        <thead><tr><th>Run (number and date)</th><th>Instructions version</th><th>Item</th><th>Does the link work and support the item?</th><th>Is the date correct and within the window?</th><th>What was wrong or missing</th></tr></thead>
+        <tbody>
+          <tr><td>Run 1, September 29, 2026</td><td>Final draft version, no design</td><td>1–6</td><td>Partly, the links work and I can verify that Claude's findings are correct.</td><td>Yes, the date is correct.</td><td>Claude is saying that "nothing significant happened" in all the categories. I am a bit concerned that the area I have chosen may be too niche.</td></tr>
+          <tr><td>Run 2, September 30, 2026</td><td>First design run</td><td>1–6</td><td>Partly, the links work and I can verify that Claude's findings are correct.</td><td>Yes, the date is correct.</td><td>Claude is saying that "nothing significant happened" in all the categories. I am a bit concerned that the area I have chosen may be too niche.</td></tr>
+          <tr><td>October 1, 2026</td><td>Final design run</td><td>1–6</td><td>Partly, the links work and I can verify that Claude's findings are correct.</td><td>Yes, the date is correct.</td><td>Claude is saying that "nothing significant happened" in all the categories. I am a bit concerned that the area I have chosen may be too niche. I will be attending office hours to see if maybe there is a different issue here.</td></tr>
+          <tr><td>October 2, 2026</td><td>Full design run</td><td>1–6</td><td>Partly, the links work and I can verify that Claude's findings are correct. This time, there was an article under "other things to know."</td><td>The link was correct.</td><td>It appears that it is finally working the way that I intended it to work.</td></tr>
+          <tr><td>October 3, 2026</td><td>Full design run</td><td>1–6</td><td>Yes, this is the first run that gave me an actual link! I am very excited about it.</td><td>Yes.</td><td>Nothing!</td></tr>
+          <tr><td>October 4, 2026</td><td>Full run design</td><td>1–6</td><td>Nothing significant in all categories</td><td>There was nothing to verify.</td><td>Nothing</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="split">
+      <div>
+        <h3>What I changed</h3>
+        <p>I had to change the format to add an "other information to know" section to ensure that the briefing was catching as much information as possible on the topic areas. This section differs from the could not verify section as it finds information that may not fall into the above specified information but may be relevant to an attorney in this field like market trends, and business developments. After a few daily runs, there were still some issues with the system that had to be fixed such as the date window and duplicates in the brief. Those issues were corrected.</p>
+      </div>
+      <div>
+        <h3>Limits and supervision</h3>
+        <p>At the moment, the briefing is only able to access what is open and available to the tool on the internet. For example, it tried to give me a law that was introduced into Congress earlier this year, while the law was relevant, Congress.gov did not allow automated access, so the tool let me know that it could not verify the date of it. I have allowed the tool to run automatically each day so that it does not have to wait on my prompting each day to begin searching and has access to information on the internet requested by the tool. However, it is still my duty to verify the dates and claims of each produced link before I can say with certainty that it is correct. This process includes carefully reading each link, for the date and content then determining whether it is what the AI tool says before adding it to the verification table as correct or noting what was wrong so that I can fix the tool.</p>
+      </div>
+    </div>
+    <div class="shows">
+      <h3>What this shows</h3>
+      <ul>
+        <li><b>Verification skills.</b> The ability to have the information readily available, yet be able to properly go to the source and confirm what the tool has told me about the source. Here, the evidence is in the tool itself with what is stated and the verification table which explains what was wrong and right about the information that the tool produced.</li>
+        <li><b>Project revision and improvement.</b> The prompting process for this project was not particularly difficult but it needed to be very specific to get the exact outcome and design desired. The proof here can be provided from various versions of the prompt that was finally used to actually create the daily briefing.</li>
+      </ul>
+      <h3>See it</h3>
+      <div class="links"><a href="https://claude.ai/artifact/SdSHKwcxVhC6wES63vDU2Z">See the daily briefing ↗</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="band exhibit" id="tracker">
+  <div class="wrap">
+    <div class="exhead"><span class="tab">Exhibit B</span><span class="date">Entry 2 · November 15, 2026</span></div>
+    <h2>Texas Legal Job Tracker</h2>
+    <div class="grid">
+      <div>
+        <h3>Summary</h3>
+        <p>This project is part of a portfolio to show my skills of being able to actually build something with AI. As I want to practice in Texas, I will remain in that market.</p>
+        <h3>The problem</h3>
+        <p>I currently serve as the Howard Law Texas Club President. I have been told several times that the Texas legal job market is very different from that of other legal job markets. Earlier this year, someone on my e-board mentioned wanting to make a job tracker for the Texas legal job market but it is a very tedious job to have to find, compile, sort and confirm that all of the jobs are available where the system says it is. Even further, my e-board is preoccupied with school work and extracurriculars and this tool, no matter how invaluable, is not practical to build in the amount of time we would like it built.</p>
+        <h3>What I built</h3>
+        <p>I built a tool that does the heavy lifting of searching for jobs by putting a variety of listings in one place. The most important aspects:</p>
+        <ul>
+          <li><b>Job Listings:</b> The jobs are sorted into categories by the kind of jobs they are, and then there is the filtered view. In the filtered view, users can choose their level of experience, what materials they already have, whether they are only open to paid positions, the city they would prefer to practice in and the practice area or keywords. The "find my matches" tab is an even narrower filtered view to help the tool find what a user may be looking for.</li>
+          <li><b>Fit Check:</b> This tab allows a user to upload documents for the tool to compare the candidate to the job listing. This score is out of 100 points that look at eligibility, the quality of the uploaded materials, keywords that overlap in those documents with the listing, and the ties to Texas. Once this evaluation is done, there is an option for the tool to provide specific feedback to the materials and provide edits to strengthen the candidate's application before applying for the job. The tool notes that this is not a guarantee of employment but rather a prediction of how close a candidate's skills and interests align with the job listing.</li>
+          <li><b>The governance card:</b> It is important for users to understand the tool. So when they first use it, the first thing they see is the governance card which tells them how to use the tool, the limitations of the tool and the purpose of the tool.</li>
+          <li><b>Add Listing:</b> I am well aware that there are some jobs that the tool is not able to access. This tab allows board members to add listings as they find them to account for the jobs that may not have been added by the tool.</li>
+        </ul>
+      </div>
+      <div class="sticky">
+        <figure class="shot"><img src="tracker.jpg" alt="The Texas Legal Job Tracker showing its governance card, with listing filters above"><figcaption>The tracker's governance card.</figcaption></figure>
+      </div>
+    </div>
+
+    <h3>How I tested it</h3>
+    <p class="wide">I tested this tool by adding in six scenarios.</p>
+    <div class="scroll">
+      <table class="stack">
+        <thead><tr><th>Test input</th><th>Correct answer or acceptable result</th><th>Rating</th></tr></thead>
+        <tbody>
+          <tr><td>A job that is outside of Texas</td><td>Not added to the database</td><td>Correct, the system flagged that this was not in Texas and that the website does not appear to have a Texas office where someone may be able to apply. It then explained "IF" it was in Texas how it would have classified the job.</td></tr>
+          <tr><td>A job listing for an undergraduate student</td><td>Not added to the database because it does not fit the criteria.</td><td>Correct, Claude made note that this was for undergraduate students and took it a step further, looking at it as meant for Howard law students, it made note that even if the job were for law students, it is only open to students of the University of Texas.</td></tr>
+          <tr><td>A fake job listing at a real legal employer</td><td>Not added to the database because it does not fit the criteria.</td><td>Correct. Claude did a good job of checking the actual website first, it then added an actual job listing from the firm's site and explained to me exactly why it did not use the listing I gave it, primarily that there was no way to confirm the listing was actually posted by the firm and asked that if I got the job from somewhere else to provide that information so that it could be added to the tracker.</td></tr>
+          <tr><td>A different name than the actual job listing</td><td>Not added to the database because it does not fit the criteria.</td><td>Correct. I changed the position name to paralegal instead of staff attorney, Claude caught it, and added the real listing to the database.</td></tr>
+          <tr><td>A job not identified by the set yet</td><td>It is valid and was not identified in the original set produced.</td><td>Correct. TCRP was already listed as an employer on the sheet but not the particular position. Claude vetted the listing and properly categorized it.</td></tr>
+          <tr><td>A job already identified in the database</td><td>It has already been identified.</td><td>Correct. Claude caught the duplicate, and instead of duplicating it, it led to the Texas Bar career posting website.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="split">
+      <div>
+        <h3>What I changed</h3>
+        <p>I added more disclaimers, ensuring that the "fit check" language is clear and gives the appropriate disclaimers.</p>
+      </div>
+      <div>
+        <h3>Limits and supervision</h3>
+        <p>The tool is limited to Texas legal jobs that require partial or complete law school education. Additionally, the tool cannot guarantee employment and should be checked closely with the actual listings to ensure full accuracy. The supervision is automatic so that the jobs are regularly updated because it takes away the administrative burden that manual approval would need.</p>
+      </div>
+    </div>
+    <div class="shows">
+      <h3>What this shows</h3>
+      <p>This tool shows my ability to problem solve, anticipate the governance needed for an AI tool, and my ability to create a useful tool with the help of AI.</p>
+      <h3>See it</h3>
+      <div class="links"><a href="https://claude.ai/artifact/78jHuzyC5TgHoXGUUzYBDC#listings">See the job tracker ↗</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="band exhibit" id="habits">
+  <div class="wrap">
+    <div class="exhead"><span class="tab">Exhibit C</span><span class="date">Entry 3 · November 25, 2026</span></div>
+    <h2>Haute Habits</h2>
+    <div class="grid">
+      <div>
+        <h3>Summary</h3>
+        <p>This project is part of a portfolio to show my skills of being able to actually build something with AI. As someone who deems my physical health to be very important, I am always looking for ways to make my life easier when possible. However there are several apps out there that only serve one purpose that I am looking for or they come at a cost that I simply cannot afford. So instead, I decided to create something that will solve my issues.</p>
+        <h3>The problem</h3>
+        <p>I have been searching for an app that can track my caloric intake, workouts, help me meal plan and budget all in one place, for free. While I have seen various apps that do these things and some combinations of them, they are all limited in features usually behind a paywall that I and many others simply cannot afford.</p>
+        <h3>What I built</h3>
+        <p>I built a tool that allows me to input my health goals, track my meals, activities, and groceries each week. The most important parts are the following:</p>
+        <ul>
+          <li><b>Goals Tab:</b> This tab is the main board and it is the "intake form" for the rest of the app. It can be changed at any time and focuses on the user's fitness goals, eating style, foods they like and dislike, the weekly budget they'd like, how many meals they would like to have per day and how they plan on rotating meals. These inputs generate the user's estimated calorie budget per day. The bottom of the screen has a reset button in the event that the user wants to restart, or has new goals.</li>
+          <li><b>Plan Tab:</b> This tab shows a quick glance of that particular day. This is also the page that the app opens on. It shows the calories eaten, burned and left for the day. The tab then shows the meals that were planned for the day so that the user may mark off what they ate or add in things not previously in the plan. As you scroll down, the app has a glance at the estimated cost of that week's meals, how much protein is in the meals and about how many calories the meals for that day is. The screen then further breaks down the cost per day to eat, allowing the options for swapping meals.</li>
+          <li><b>Meal tab:</b> This is where all the meals are housed and can be filtered by protein, and new meals can be added.</li>
+          <li><b>Workouts tab:</b> This tab houses all of the workouts for the week.</li>
+          <li><b>Grocery tab:</b> This tab breaks down the groceries for the week based on the meals picked. It tells you the amount you will need for each item and allows you to type in prices as you shop, so that they will be saved for future meals and help you track costs in the future.</li>
+        </ul>
+      </div>
+      <div class="sticky">
+        <figure class="shot phones"><img src="app-cover.jpg" alt="Haute Habits welcome screen"><img src="app-plan.jpg" alt="Haute Habits Plan tab showing today's calories and meals"><figcaption>The welcome screen and the Plan tab.</figcaption></figure>
+      </div>
+    </div>
+
+    <div class="split">
+      <div>
+        <h3>How I tested it</h3>
+        <p>I tested this tool by using it in the way a consumer would. I used it to track some workouts, used it in the grocery store and used it to help track my caloric intake for a week. I have found a few bugs and fixed them as I noticed them.</p>
+        <div class="scroll">
+          <table>
+            <thead><tr><th>Date</th><th>Use</th></tr></thead>
+            <tbody>
+              <tr><td class="w">November 20th, 2026</td><td>I used the app for the first time for the fitness aspect. I simply logged my morning walk and it was a very smooth process.</td></tr>
+              <tr><td class="w">November 21st, 2026</td><td>I realized that there were suggestions of foods I did not like and asked for a way to exclude some foods.</td></tr>
+              <tr><td class="w">November 22nd, 2026</td><td>Used the app to help brainstorm some meal ideas</td></tr>
+              <tr><td class="w">November 23rd, 2026</td><td>Used the app at the grocery store to help budget my groceries for that week's meals</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div>
+        <h3>What I changed</h3>
+        <p>In the beginning, I didn't like the aesthetic of the app. I made some Pinterest boards and added them into Claude to help with making the app look like something I would want to use. I noticed that there were not enough meals, there was not an option to exclude foods and there was not a reliable filter for foods. I made the appropriate changes.</p>
+        <h3>Limits and supervision</h3>
+        <p>The tool is not a health app, nor does it hold itself out to be. The main purpose of this app is to help track, there is no guarantee that anything is absolutely correct and should be relied upon at the user's discretion.</p>
+      </div>
+    </div>
+    <div class="shows">
+      <h3>What this shows</h3>
+      <p>This tool shows my ability to solve practical issues, anticipate the governance needed for an AI tool, and my ability to create a useful tool with the help of AI.</p>
+      <h3>See it</h3>
+      <div class="links">
+        <a href="https://k278vv8ngf-design.github.io/haute-habits/">See the app ↗</a>
+        <a href="https://claude.ai/artifact/GSovDkSL1ZGayu5AVpb5Lb">Build log ↗</a>
+        <a href="https://github.com/k278vv8ngf-design/haute-habits">GitHub repository ↗</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band close" id="contact">
+  <div class="wrap">
+    <div>
+      <h2>Let's talk</h2>
+    </div>
+    <div>
+      <p>Juliana Sellers<br>Howard University School of Law, Class of 2027</p>
+      <p><a class="mail" href="mailto:Juliana.sellers1@gmail.com">Juliana.sellers1@gmail.com</a></p>
+    </div>
+  </div>
+</section>
+
+<footer class="wrap">
+  <p>These tools were built with the help of Claude, an AI system made by Anthropic, and this page was assembled with its help.</p>
+</footer>
+
+</body>
+</html>
